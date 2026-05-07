@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CYBERLIFE 2026 PRO — Be Safe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070211;
+  --bg2:#10051f;
+  --panel:#14101f;
+  --panel2:#1c1230;
+  --card:#191126;
+  --card2:#24143e;
+  --ink:#f8f4ff;
+  --muted:#b9a8d6;
+  --muted2:#8d78b4;
+  --line:rgba(207,177,255,.18);
+  --purple:#a855f7;
+  --purple2:#7c3aed;
+  --purple3:#d8b4fe;
+  --pink:#ec4899;
+  --cyan:#22d3ee;
+  --green:#34d399;
+  --yellow:#fbbf24;
+  --red:#fb7185;
+  --shadow:rgba(0,0,0,.72);
+  --glow:rgba(168,85,247,.42);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body{
+  background:
+    radial-gradient(circle at 18% 12%, rgba(168,85,247,.34), transparent 34%),
+    radial-gradient(circle at 82% 4%, rgba(236,72,153,.20), transparent 30%),
+    radial-gradient(circle at 70% 80%, rgba(34,211,238,.14), transparent 34%),
+    linear-gradient(140deg,#06010f,#0e041d 52%,#05020a);
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size:42px 42px;
+  mask-image:radial-gradient(circle at 50% 40%, black, transparent 76%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at center, transparent 38%, rgba(0,0,0,.72) 100%);
+}
+button,input,select{font-family:inherit}
+button{cursor:pointer;border:0;color:inherit}
+.hidden{display:none!important}
+.app{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:22px}
+
+/* Ambient blobs */
+.orb{position:fixed;border-radius:999px;filter:blur(30px);opacity:.5;z-index:0;pointer-events:none;animation:float 14s ease-in-out infinite alternate}
+.orb.o1{width:260px;height:260px;background:var(--purple);left:-70px;top:80px}
+.orb.o2{width:180px;height:180px;background:var(--pink);right:8%;top:130px;animation-delay:2s}
+.orb.o3{width:240px;height:240px;background:#312e81;right:-70px;bottom:40px;animation-delay:4s}
+@keyframes float{from{transform:translateY(0) translateX(0) scale(1)}to{transform:translateY(40px) translateX(30px) scale(1.08)}}
+
+/* Top control */
+.float-actions{position:fixed;right:18px;top:18px;display:flex;gap:10px;z-index:50}
+.icon-btn{
+  width:46px;height:46px;border-radius:16px;background:rgba(20,12,38,.78);
+  border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 16px 40px rgba(0,0,0,.35);
+  display:grid;place-items:center;font-size:1.05rem;transition:.2s;
+}
+.icon-btn:hover{transform:translateY(-2px);border-color:rgba(216,180,254,.55);box-shadow:0 0 0 4px rgba(168,85,247,.10),0 18px 45px rgba(0,0,0,.45)}
+
+/* Hero */
+.hero{min-height:100vh;display:grid;place-items:center;padding:18px 0}
+.hero-shell{
+  width:min(1180px,100%);border:1px solid var(--line);border-radius:36px;overflow:hidden;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),
+    rgba(12,7,24,.82);
+  box-shadow:0 34px 120px var(--shadow), inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(24px);
+}
+.hero-top{
+  height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;background:rgba(255,255,255,.035);
+}
+.window-dots{display:flex;gap:9px}
+.dot{width:12px;height:12px;border-radius:999px;background:var(--purple)}
+.dot:nth-child(2){background:var(--pink)}
+.dot:nth-child(3){background:var(--cyan)}
+.hero-status{font:700 .72rem JetBrains Mono,monospace;color:var(--purple3);letter-spacing:.14em;text-transform:uppercase}
+.hero-inner{padding:42px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:34px;align-items:start}
+.badge{
+  display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(216,180,254,.25);
+  background:rgba(168,85,247,.10);color:#eadcff;border-radius:999px;padding:9px 14px;
+  font:800 .72rem JetBrains Mono,monospace;text-transform:uppercase;letter-spacing:.12em;
+}
+.badge .pulse{width:8px;height:8px;border-radius:999px;background:var(--green);box-shadow:0 0 18px var(--green);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+h1{
+  font-size:clamp(3.1rem,7.5vw,7rem);line-height:.86;letter-spacing:-.08em;margin:24px 0 18px;
+  background:linear-gradient(135deg,#fff,#e9d5ff 36%,#a855f7 70%,#ec4899);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(168,85,247,.24));
+}
+.subtitle{font-size:clamp(1rem,2vw,1.25rem);line-height:1.75;color:#dfd2f7;max-width:790px}
+.hero-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+.kpi{
+  padding:15px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.045);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)
+}
+.kpi b{font:900 1.4rem JetBrains Mono,monospace;color:#fff;display:block}
+.kpi span{display:block;margin-top:4px;color:var(--muted);font-size:.78rem;font-weight:700}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.info-card{
+  border:1px solid var(--line);border-radius:24px;padding:18px;background:
+    radial-gradient(circle at 20% 0%, rgba(168,85,247,.14), transparent 40%),
+    rgba(255,255,255,.045);
+}
+.info-card b{display:block;color:#fff;font-size:.94rem;margin-bottom:7px}
+.info-card p{color:var(--muted);font-size:.9rem;line-height:1.55}
+.start-panel{
+  position:relative;border:1px solid rgba(216,180,254,.26);border-radius:30px;padding:24px;background:
+    radial-gradient(circle at 50% 0%, rgba(168,85,247,.24), transparent 42%),
+    rgba(17,9,32,.78);
+  box-shadow:0 24px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
+  overflow:hidden;
+}
+.start-panel::before{
+  content:"";position:absolute;inset:-1px;pointer-events:none;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.10),transparent);
+  transform:translateX(-100%);animation:shine 5s infinite;
+}
+@keyframes shine{50%,100%{transform:translateX(100%)}}
+.avatar{
+  width:112px;height:112px;border-radius:32px;margin:0 auto 16px;
+  background:
+    radial-gradient(circle at 35% 25%, #fff 0 4%, transparent 5%),
+    linear-gradient(135deg,#ec4899,#a855f7 52%,#22d3ee);
+  display:grid;place-items:center;font-size:3rem;
+  box-shadow:0 0 0 8px rgba(168,85,247,.10),0 0 70px rgba(168,85,247,.28)
+}
+.start-panel label{display:block;font:800 .72rem JetBrains Mono,monospace;color:var(--purple3);letter-spacing:.13em;text-transform:uppercase;margin:16px 0 9px}
+.start-panel input,.start-panel select{
+  width:100%;padding:15px 16px;border-radius:18px;border:1px solid var(--line);outline:0;
+  background:rgba(0,0,0,.25);color:var(--ink);font-size:1rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.start-panel input:focus,.start-panel select:focus{border-color:rgba(216,180,254,.65);box-shadow:0 0 0 4px rgba(168,85,247,.12)}
+.start-panel select option{background:#12071f;color:#fff}
+.btn{
+  position:relative;overflow:hidden;width:100%;padding:15px 18px;border-radius:18px;font-weight:900;letter-spacing:-.01em;
+  transition:.2s transform,.2s box-shadow,.2s border-color;display:flex;justify-content:center;align-items:center;gap:9px;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{
+  margin-top:16px;background:linear-gradient(135deg,#f5d0fe,#a855f7 48%,#6d28d9);
+  color:#17051e;box-shadow:0 18px 46px rgba(168,85,247,.35),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn.secondary{margin-top:10px;background:rgba(255,255,255,.055);border:1px solid var(--line);color:#eadcff}
+.btn.danger{background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.35);color:#fecdd3}
+.btn.small{padding:11px 12px;border-radius:14px;font-size:.84rem}
+.note{margin-top:14px;color:var(--muted2);font-size:.84rem;line-height:1.5;text-align:center}
+
+/* Game layout */
+.game{padding-bottom:40px}
+.topbar{
+  position:sticky;top:14px;z-index:30;display:grid;grid-template-columns:minmax(260px,1fr) 2fr auto;gap:14px;align-items:center;
+  border:1px solid var(--line);border-radius:30px;padding:15px;background:rgba(13,7,25,.76);backdrop-filter:blur(20px);
+  box-shadow:0 22px 70px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.identity{display:flex;gap:13px;align-items:center}
+.mini-avatar{width:50px;height:50px;border-radius:18px;background:linear-gradient(135deg,#ec4899,#a855f7,#22d3ee);display:grid;place-items:center;font-size:1.35rem;box-shadow:0 0 30px rgba(168,85,247,.25)}
+.identity b{display:block;font-weight:900}
+.identity span{display:block;color:var(--muted);font-size:.83rem;margin-top:3px}
+.metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.metric{
+  padding:10px 11px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(216,180,254,.14);
+}
+.metric small{display:block;color:var(--muted2);font:800 .62rem JetBrains Mono,monospace;text-transform:uppercase;letter-spacing:.08em}
+.metric b{display:block;margin:3px 0;font:900 1rem JetBrains Mono,monospace}
+.bar{height:5px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--green));width:50%;transition:.55s}
+.top-actions{display:flex;gap:8px}
+.top-actions .btn{width:auto;white-space:nowrap}
+
+.life-grid{margin-top:16px;display:grid;grid-template-columns:330px minmax(0,1fr) 360px;gap:16px;align-items:start}
+.panel{
+  border:1px solid var(--line);border-radius:30px;background:
+    radial-gradient(circle at 20% 0%, rgba(168,85,247,.12), transparent 35%),
+    rgba(15,8,27,.78);
+  box-shadow:0 24px 80px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08);
+  padding:18px;overflow:hidden;
+}
+.panel h2{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;
+  font-size:.9rem;text-transform:uppercase;letter-spacing:.12em;color:#efe5ff;
+}
+.panel h2 span{font:700 .7rem JetBrains Mono,monospace;color:var(--purple3);background:rgba(168,85,247,.12);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+.profile-card{
+  border-radius:26px;padding:18px;background:linear-gradient(150deg,rgba(168,85,247,.18),rgba(255,255,255,.05));border:1px solid var(--line);
+}
+.profile-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.profile-pic{width:68px;height:68px;border-radius:24px;background:linear-gradient(135deg,#22d3ee,#a855f7,#ec4899);display:grid;place-items:center;font-size:1.9rem}
+.profile-head b{font-size:1.05rem}
+.profile-head span{display:block;color:var(--muted);font-size:.83rem;margin-top:3px}
+.timeline{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.tline-item{
+  border-left:3px solid rgba(168,85,247,.65);padding:10px 12px;background:rgba(255,255,255,.04);border-radius:0 16px 16px 0;color:#d7c8ee;font-size:.88rem;line-height:1.45
+}
+.tline-item.bad{border-left-color:var(--red)}
+.tline-item.good{border-left-color:var(--green)}
+.tline-item.warn{border-left-color:var(--yellow)}
+
+.event-card{
+  position:relative;border-radius:32px;padding:24px;border:1px solid rgba(216,180,254,.22);
+  background:
+    radial-gradient(circle at 18% 0%, rgba(236,72,153,.19), transparent 34%),
+    radial-gradient(circle at 86% 92%, rgba(34,211,238,.12), transparent 38%),
+    linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.035));
+  overflow:hidden;min-height:260px;
+}
+.event-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;background:
+    linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);
+  transform:translateX(-100%);animation:scan 4.5s infinite;
+}
+@keyframes scan{70%,100%{transform:translateX(100%)}}
+.event-tag{
+  display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(236,72,153,.32);
+  background:rgba(236,72,153,.10);color:#fbcfe8;border-radius:999px;padding:7px 11px;
+  font:800 .7rem JetBrains Mono,monospace;text-transform:uppercase;letter-spacing:.1em
+}
+.event-title{font-size:clamp(1.45rem,3vw,2.35rem);letter-spacing:-.04em;margin:16px 0 10px;line-height:1.05}
+.event-text{color:#dfd2f7;line-height:1.72;font-size:1rem;max-width:820px}
+.tech-strip{
+  margin-top:16px;border:1px solid rgba(34,211,238,.24);background:rgba(34,211,238,.075);
+  color:#dffbff;border-radius:18px;padding:12px 14px;font-size:.9rem;line-height:1.5;
+}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.choice{
+  position:relative;text-align:left;border:1px solid rgba(216,180,254,.16);border-radius:24px;padding:16px;background:rgba(255,255,255,.052);
+  transition:.2s;min-height:128px;overflow:hidden;
+}
+.choice:hover{transform:translateY(-4px);border-color:rgba(216,180,254,.46);box-shadow:0 20px 50px rgba(0,0,0,.28),0 0 0 4px rgba(168,85,247,.09)}
+.choice.selected{border-color:#d8b4fe;box-shadow:0 0 0 4px rgba(168,85,247,.16)}
+.choice b{display:block;font-size:.98rem;margin-bottom:8px;color:#fff}
+.choice p{color:var(--muted);font-size:.88rem;line-height:1.45}
+.choice small{position:absolute;right:14px;bottom:12px;color:var(--purple3);font:700 .66rem JetBrains Mono,monospace;text-transform:uppercase}
+
+.action-row{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:14px}
+.feedback-box{
+  margin-top:14px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.045);padding:16px;color:#e5d9f7;line-height:1.58
+}
+.feedback-box b{color:#fff}
+.feedback-box.good{border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.075)}
+.feedback-box.bad{border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.075)}
+.feedback-box.warn{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.075)}
+
+.jobs{display:grid;gap:10px}
+.job{
+  border:1px solid var(--line);border-radius:22px;padding:14px;background:rgba(255,255,255,.045);
+}
+.job .row{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.job b{display:block;font-size:.92rem}
+.job small{font:700 .66rem JetBrains Mono,monospace;color:var(--purple3)}
+.job p{color:var(--muted);font-size:.82rem;line-height:1.45;margin-top:6px}
+.skill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.skill{
+  border:1px solid var(--line);background:rgba(168,85,247,.08);color:#efe5ff;border-radius:999px;
+  padding:7px 9px;font:700 .7rem JetBrains Mono,monospace;
+}
+
+/* Modal */
+.modal{
+  position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(2,0,8,.82);backdrop-filter:blur(18px)
+}
+.modal-card{
+  width:min(880px,100%);border:1px solid var(--line);border-radius:34px;padding:28px;background:
+    radial-gradient(circle at 20% 0%, rgba(168,85,247,.26), transparent 40%),
+    rgba(15,8,28,.94);
+  box-shadow:0 40px 140px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.modal-card h2{font-size:2rem;letter-spacing:-.04em;margin-bottom:12px}
+.modal-card p{color:#ded1f6;line-height:1.7;margin:10px 0}
+.cert{
+  margin-top:18px;background:#f7f0ff;color:#160622;border-radius:26px;padding:30px;border:6px solid #a855f7;
+  box-shadow:inset 0 0 0 2px rgba(124,58,237,.28);text-align:center
+}
+.cert .brand{font:900 .72rem JetBrains Mono,monospace;letter-spacing:.24em;color:#7c3aed;text-transform:uppercase}
+.cert h3{font-size:2.2rem;margin:12px 0 4px;letter-spacing:-.05em}
+.cert .name{font-size:2rem;font-weight:900;color:#581c87;margin:10px auto;border-bottom:2px solid rgba(124,58,237,.25);padding-bottom:10px;max-width:520px}
+.cert p{color:#3b2454}
+.cert-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cert-stats span{border:1px solid rgba(124,58,237,.25);border-radius:999px;padding:8px 12px;font:800 .72rem JetBrains Mono,monospace;color:#4c1d95;background:rgba(168,85,247,.08)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;max-width:min(560px,calc(100% - 24px));padding:14px 18px;border-radius:18px;background:rgba(20,12,38,.94);border:1px solid var(--line);box-shadow:0 22px 70px rgba(0,0,0,.5);color:#f1e7ff;text-align:center;animation:toastIn .25s}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(14px)}}
+
+/* Canvas confetti */
+#fxCanvas{position:fixed;inset:0;pointer-events:none;z-index:90}
+
+/* Responsivo */
+@media(max-width:1160px){
+  .hero-inner,.life-grid{grid-template-columns:1fr}
+  .topbar{grid-template-columns:1fr}
+  .metrics{grid-template-columns:repeat(3,1fr)}
+  .top-actions{justify-content:stretch}
+  .top-actions .btn{width:100%}
+}
+@media(max-width:760px){
+  .app{padding:10px}
+  .hero-shell{border-radius:26px}
+  .hero-top{height:auto;gap:12px;align-items:flex-start;flex-direction:column;padding:16px}
+  .hero-inner{padding:22px}
+  h1{font-size:3rem}
+  .hero-kpis,.info-grid,.choice-grid,.metrics,.action-row{grid-template-columns:1fr}
+  .float-actions{right:12px;top:12px}
+  .topbar{position:static;border-radius:24px}
+  .panel,.event-card{border-radius:24px}
+  .cert h3{font-size:1.55rem}
+  .cert .name{font-size:1.45rem}
+}
+
+/* ─── EXPANSION PACK: CAREER SHOP, ACHIEVEMENTS, REPORT ─── */
+.expansion-grid{
+  margin-top:16px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.exp-card{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.045);
+  border-radius:22px;
+  padding:14px;
+}
+.exp-card b{
+  display:block;
+  color:#fff;
+  font-size:.92rem;
+  margin-bottom:6px;
+}
+.exp-card p{
+  color:var(--muted);
+  font-size:.82rem;
+  line-height:1.45;
+}
+.achievement-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.achievement{
+  border:1px solid rgba(216,180,254,.2);
+  background:rgba(168,85,247,.08);
+  color:#efe5ff;
+  border-radius:999px;
+  padding:7px 10px;
+  font:800 .68rem JetBrains Mono,monospace;
+}
+.achievement.unlocked{
+  border-color:rgba(52,211,153,.42);
+  background:rgba(52,211,153,.10);
+  color:#d1fae5;
+}
+.shop-grid{
+  display:grid;
+  gap:9px;
+  margin-top:10px;
+}
+.shop-item{
+  width:100%;
+  text-align:left;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.045);
+  border-radius:18px;
+  padding:11px 12px;
+  transition:.2s;
+}
+.shop-item:hover{
+  transform:translateY(-2px);
+  border-color:rgba(216,180,254,.45);
+}
+.shop-item b{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  color:#fff;
+  font-size:.82rem;
+}
+.shop-item p{
+  color:var(--muted);
+  font-size:.75rem;
+  line-height:1.35;
+  margin-top:5px;
+}
+.report-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:14px;
+}
+.report-card{
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:14px;
+  background:rgba(255,255,255,.05);
+}
+.report-card b{
+  display:block;
+  color:#fff;
+  margin-bottom:6px;
+}
+.report-card p, .report-card li{
+  color:var(--muted);
+  font-size:.86rem;
+  line-height:1.45;
+}
+.report-card ul{
+  margin-left:18px;
+}
+body.low-sanity{
+  animation:panicPulse 1.4s infinite;
+}
+body.low-sanity .event-card{
+  border-color:rgba(251,113,133,.55);
+  box-shadow:0 0 0 4px rgba(251,113,133,.08),0 24px 80px rgba(251,113,133,.12);
+}
+body.low-sanity::before{
+  opacity:.65;
+}
+@keyframes panicPulse{
+  0%,100%{filter:none}
+  50%{filter:hue-rotate(10deg) contrast(1.08)}
+}
+.panic-banner{
+  margin-top:12px;
+  border:1px solid rgba(251,113,133,.42);
+  background:rgba(251,113,133,.10);
+  color:#ffe4e6;
+  border-radius:18px;
+  padding:11px 12px;
+  font-weight:900;
+  font-size:.85rem;
+}
+@media(max-width:760px){
+  .expansion-grid,.report-grid{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<canvas id="fxCanvas"></canvas>
+
+<div class="float-actions">
+  <button id="muteBtn" class="icon-btn" title="Silenciar efeitos">🔊</button>
+</div>
+
+<div class="app">
+  <section id="hero" class="hero">
+    <div class="hero-shell">
+      <div class="hero-top">
+        <div class="window-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="hero-status">CYBERLIFE ENGINE </div>
+      </div>
+      <div class="hero-inner">
+        <main>
+          <div class="badge"><span class="pulse"></span> Simulador de carreira em cibersegurança</div>
+          <h1>CYBER<br/>LIFE 2026</h1>
+          <p class="subtitle">
+            Viva uma carreira cyber do caos absoluto ao cargo sênior. Escolha trilhas, responda incidentes,
+            sobreviva a entrevistas, ransomware, auditorias, LinkedIn duvidoso e gestores que acham que “SIEM” é marca de energético.
+          </p>
+          <div class="hero-kpis">
+            <div class="kpi"><b>12</b><span>anos simulados</span></div>
+            <div class="kpi"><b>6</b><span>atributos vivos</span></div>
+            <div class="kpi"><b>40+</b><span>eventos possíveis</span></div>
+            <div class="kpi"><b>15+</b><span>finais possíveis</span></div>
+          </div>
+          <div class="info-grid">
+            <div class="info-card"><b>Como joga</b><p>A cada ano surge um evento. Escolha a decisão mais inteligente, aceite consequências e tente não virar case de post-mortem.</p></div>
+            <div class="info-card"><b>O que aprende</b><p>SOC, Blue Team, AppSec, Cloud, IAM, GRC, CTI, DFIR, carreira, priorização e risco operacional sem romantizar a dor.</p></div>
+            <div class="info-card"><b>Humor ácido</b><p>O jogo pune decisão ruim com carinho institucional: menos sanidade, mais dívida técnica e aquele convite para reunião sem pauta.</p></div>
+            <div class="info-card"><b>Save local</b><p>O progresso fica no navegador. Se limpar cache, o jogo esquece você igual empresa esquece plano de carreira.</p></div>
+          </div>
+        </main>
+
+        <aside class="start-panel">
+          <div class="avatar">👩‍💻</div>
+          <label>Nome do(a) profissional</label>
+          <input id="playerName" maxlength="32" placeholder="Ex.: Mariana"/>
+          <label>Origem da lenda</label>
+          <select id="origin">
+            <option value="support">Suporte que formatava PC e virou cyber por acidente</option>
+            <option value="dev">Dev que descobriu que input sem validação dá ruim</option>
+            <option value="gamer">Gamer com Kali instalado e ego em beta</option>
+            <option value="public">Servidor(a) público(a) sobrevivente de edital</option>
+            <option value="intern">Estagiário(a) com café e medo jurídico</option>
+          </select>
+          <label style="display:flex;align-items:center;gap:10px;margin-top:14px;font-family:Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted);font-size:.9rem;font-weight:700">
+            <input id="hardMode" type="checkbox" style="width:18px;height:18px;accent-color:#a855f7"/>
+            Modo difícil: empresa tóxica, menos dinheiro e mais caos institucional
+          </label>
+          <button id="startBtn" class="btn primary">Começar vida cyber</button>
+          <button id="continueBtn" class="btn secondary">Continuar save</button>
+          <p class="note">Certificado PNG só aparece nos finais aprovados. Demissão, estagnação e burnout entregam aprendizado, não diploma.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" class="game hidden">
+    <div class="topbar">
+      <div class="identity">
+        <div class="mini-avatar">⚡</div>
+        <div>
+          <b id="playerLabel">Cyberlife</b>
+          <span id="careerLabel">Ano 1 · Aspirante a Cyber</span>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><small>Técnica</small><b id="mTech">40</b><div class="bar"><div id="bTech" class="fill"></div></div></div>
+        <div class="metric"><small>Reputação</small><b id="mRep">35</b><div class="bar"><div id="bRep" class="fill"></div></div></div>
+        <div class="metric"><small>Sanidade</small><b id="mSanity">78</b><div class="bar"><div id="bSanity" class="fill"></div></div></div>
+        <div class="metric"><small>Dinheiro</small><b id="mMoney">18</b><div class="bar"><div id="bMoney" class="fill"></div></div></div>
+        <div class="metric"><small>Risco</small><b id="mRisk">42</b><div class="bar"><div id="bRisk" class="fill"></div></div></div>
+        <div class="metric"><small>Influência</small><b id="mInfluence">12</b><div class="bar"><div id="bInfluence" class="fill"></div></div></div>
+      </div>
+      <div class="top-actions">
+        <button id="saveBtn" class="btn secondary small">Salvar</button>
+        <button id="resetBtn" class="btn danger small">Reset</button>
+      </div>
+    </div>
+
+    <div class="life-grid">
+      <aside class="panel">
+        <h2>Perfil <span>LIVE</span></h2>
+        <div class="profile-card">
+          <div class="profile-head">
+            <div class="profile-pic">🧬</div>
+            <div><b id="profileName">Profissional</b><span id="profileRole">Aspirante</span></div>
+          </div>
+          <div class="skill-list" id="skillList"></div>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </aside>
+
+      <main class="panel">
+        <h2>Evento do ano <span id="yearBadge">ANO 1/12</span></h2>
+        <div id="eventCard" class="event-card"></div>
+        <div id="choices" class="choice-grid"></div>
+        <div class="action-row">
+          <button id="decideBtn" class="btn primary">Tomar decisão</button>
+          <button id="studyBtn" class="btn secondary">Estudar (+Técnica)</button>
+        </div>
+        <div id="feedback" class="feedback-box hidden"></div>
+      </main>
+
+      <aside class="panel">
+        <h2>Mercado & Status <span>BRASIL 2026</span></h2>
+        <div class="jobs" id="jobs"></div>
+        <div class="expansion-grid">
+          <div class="exp-card">
+            <b>Conquistas</b>
+            <p>Badges desbloqueadas por decisões boas, ruins ou constrangedoras.</p>
+            <div id="achievements" class="achievement-list"></div>
+          </div>
+          <div class="exp-card">
+            <b>Loja de carreira</b>
+            <p>Gaste o salário anual em estudo, terapia, lab, automação e tentativas desesperadas de não surtar.</p>
+            <div id="shop" class="shop-grid"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card" id="modalContent"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (n,min=0,max=100)=>Math.max(min,Math.min(max,n));
+const rand = arr => arr[Math.floor(Math.random()*arr.length)];
+const shuffle = arr => arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const saveKey = "cyberlife_2026_purple_consequence_engine_v3";
+
+let audioCtx, muted=false;
+function initAudio(){
+  if(audioCtx) return;
+  audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+}
+function beep(type="click"){
+  if(muted || !audioCtx) return;
+  const o=audioCtx.createOscillator(), g=audioCtx.createGain(), f=audioCtx.createBiquadFilter();
+  const now=audioCtx.currentTime;
+  f.type="lowpass"; f.frequency.value= type==="bad"?420: type==="good"?1200: type==="unlock"?1600:900;
+  o.type=type==="bad"?"sawtooth":"triangle";
+  o.frequency.value= type==="bad"?150: type==="good"?740: type==="unlock"?980:520;
+  g.gain.setValueAtTime(0,now);
+  g.gain.linearRampToValueAtTime(type==="click"?.08:.16,now+.02);
+  g.gain.exponentialRampToValueAtTime(.001,now+(type==="bad"?.55:.28));
+  o.connect(f);f.connect(g);g.connect(audioCtx.destination);
+  o.start(now);o.stop(now+.7);
+}
+$("muteBtn").onclick=()=>{
+  initAudio();
+  muted=!muted;
+  $("muteBtn").textContent = muted ? "🔇" : "🔊";
+};
+
+const origins = {
+  support:{
+    role:"Suporte Júnior",
+    seed:"blue",
+    skills:["Windows","Rede básica","Paciência falsa"],
+    tech:8, rep:4, money:2, sanity:-3,
+    career:[
+      [1,"Suporte Júnior"],
+      [3,"Analista SOC N1"],
+      [5,"Analista Blue Team"],
+      [7,"Detection Engineer"],
+      [9,"Threat Hunter"],
+      [11,"Líder de Defesa Cibernética"]
+    ]
+  },
+  dev:{
+    role:"Dev curioso(a)",
+    seed:"appsec",
+    skills:["Git","APIs","Bug que vira CVE"],
+    tech:10, rep:2, money:4, sanity:-2,
+    career:[
+      [1,"Dev curioso(a)"],
+      [3,"DevSecOps Júnior"],
+      [5,"AppSec Engineer"],
+      [7,"Product Security Engineer"],
+      [9,"Security Architect"],
+      [11,"Principal AppSec"]
+    ]
+  },
+  gamer:{
+    role:"Hacker do Discord em reabilitação",
+    seed:"offensive",
+    skills:["Linux","CTF","Ego sob observação"],
+    tech:7, rep:0, money:0, sanity:1,
+    career:[
+      [1,"Entusiasta de Lab"],
+      [3,"Pentest Trainee"],
+      [5,"Pentester Júnior"],
+      [7,"Red Team Operator"],
+      [9,"Adversary Emulation Specialist"],
+      [11,"Consultor Ofensivo Sênior"]
+    ]
+  },
+  public:{
+    role:"Analista de edital e firewall",
+    seed:"grc",
+    skills:["GRC","TR","Sobrevivência institucional"],
+    tech:5, rep:7, money:3, sanity:-5,
+    career:[
+      [1,"Analista de Segurança"],
+      [3,"Analista GRC"],
+      [5,"Consultor(a) de Risco"],
+      [7,"Arquiteto(a) de Segurança"],
+      [9,"Especialista em Governança Cyber"],
+      [11,"Estrategista de Segurança Pública"]
+    ]
+  },
+  intern:{
+    role:"Estagiário(a) SOC",
+    seed:"blue",
+    skills:["Café","Print de alerta","Medo saudável"],
+    tech:4, rep:3, money:1, sanity:4,
+    career:[
+      [1,"Estagiário(a) SOC"],
+      [3,"Analista SOC Júnior"],
+      [5,"Analista de Incidentes"],
+      [7,"DFIR Analyst"],
+      [9,"Incident Response Lead"],
+      [11,"Coordenador(a) de Resposta"]
+    ]
+  }
+};
+
+const companies = [
+  {name:"Nebula Bank", maturity:68, budget:54, culture:"corporativa", stack:["Cloud","SIEM","IAM"], riskBias:-3, salary:5},
+  {name:"Prefeitura de Bugópolis", maturity:34, budget:22, culture:"institucional", stack:["Legado","AD","Planilha"], riskBias:8, salary:2},
+  {name:"Startup Pix&Caos", maturity:42, budget:36, culture:"move fast and breach things", stack:["APIs","Cloud","Deploy sexta"], riskBias:10, salary:4},
+  {name:"Hospital Santa VLAN", maturity:48, budget:32, culture:"missão crítica", stack:["Windows legado","OT/IoT","Prontuário"], riskBias:12, salary:3},
+  {name:"Consultoria SlideSec", maturity:58, budget:46, culture:"pré-vendas com incêndio", stack:["PPT","Cliente","Arquitetura"], riskBias:1, salary:6}
+];
+
+const baseJobs=[
+  {title:"SOC N1", req:"Técnica 35", min:{tech:35}, text:"Triagem, falso positivo e café. Muito café. O alerta não dorme porque ele não paga boleto."},
+  {title:"AppSec Júnior", req:"Técnica 48 + APIs", min:{tech:48}, skill:"APIs", text:"Você explica OWASP para dev que jura que 'funciona na minha máquina' é controle compensatório."},
+  {title:"Cloud Security", req:"Técnica 58 + Cloud", min:{tech:58}, skill:"Cloud IAM", text:"Bucket público, IAM permissivo e invoice da nuvem parecendo resgate de sequestro."},
+  {title:"GRC / Risco", req:"Reputação 55", min:{rep:55}, text:"Você traduz caos técnico para planilha executiva sem chorar visivelmente."},
+  {title:"Threat Hunter", req:"Técnica 70 + SIEM", min:{tech:70}, skill:"SIEM Tuning", text:"Caça ameaça avançada e descobre que o maior APT era script legado com privilégio demais."},
+  {title:"CISO em modo sobrevivência", req:"Reputação 78 + Influência 60", min:{rep:78,influence:60}, text:"Agora você assina risco, orçamento e sofrimento. Parabéns pela promoção socialmente questionável."}
+];
+
+const achievementsCatalog = [
+  {id:"firstIncident", name:"Primeiro incêndio", test:s=>s.memory.incidentsHandled>=1},
+  {id:"noBlame", name:"Não culpou usuário", test:s=>s.flags.good_ir && !s.flags.blamed_users},
+  {id:"appsecBrain", name:"Backend desconfiado", test:s=>s.flags.authz_fixed},
+  {id:"cloudCleaner", name:"Bucket fechado", test:s=>s.flags.cloud_exposure_fixed},
+  {id:"evidenceAdult", name:"Evidência adulta", test:s=>s.flags.evidence_program},
+  {id:"psychiatrist", name:"Chama o psiquiatra", test:s=>s.sanity<=25},
+  {id:"almostFired", name:"RH te observando", test:s=>s.rep<=25 || s.flags.pattern_bad_judgment},
+  {id:"speaker", name:"Palestrinha útil", test:s=>s.flags.speaker_path},
+  {id:"notGuru", name:"Não virou guru", test:s=>!s.flags.course_grifter && s.year>=8},
+  {id:"hardMode", name:"Sofreu no hard", test:s=>s.hardMode && s.year>=6}
+];
+
+const shopCatalog = [
+  {id:"therapy", name:"Terapia emergencial", cost:6, desc:"+14 sanidade. Não resolve o SIEM, mas você para de conversar com ele.", fx:{sanity:14, rep:1}, flag:"therapy_used", repeat:true},
+  {id:"vacation", name:"Folga sem notebook", cost:5, desc:"+10 sanidade, -2 influência. O Teams chama, você finge que é spam.", fx:{sanity:10, influence:-2}, flag:"vacation_used", repeat:true},
+  {id:"coffee", name:"Café industrial", cost:2, desc:"+3 técnica, -3 sanidade. Energia emprestada do futuro.", fx:{tech:3, sanity:-3}, flag:"coffee_used", repeat:true},
+  {id:"homelab", name:"Homelab decente", cost:7, desc:"+9 técnica e skill prática. Sua conta de luz vira patrocinadora.", fx:{tech:9, sanity:-2}, skill:"Homelab", flag:"homelab_built"},
+  {id:"cert", name:"Certificação séria", cost:10, desc:"+8 reputação, +6 técnica. O LinkedIn vai sobreviver.", fx:{rep:8, tech:6}, skill:"Certificação técnica", flag:"certified"},
+  {id:"mentor", name:"Mentoria honesta", cost:8, desc:"+6 influência e +4 reputação. Sem fórmula mágica, graças a Deus.", fx:{influence:6, rep:4}, flag:"mentor_used"},
+  {id:"runbook", name:"Runbook operacional", cost:5, desc:"-8 risco. Parece chato porque funciona.", fx:{risk:-8, sanity:2}, skill:"Runbook", flag:"runbook_ready"},
+  {id:"labcloud", name:"Créditos de cloud lab", cost:6, desc:"+7 técnica cloud, +1 risco de invoice assustadora.", fx:{tech:7, risk:1}, skill:"Cloud Lab", flag:"cloud_lab"},
+  {id:"books", name:"Livros que ninguém termina", cost:4, desc:"+4 técnica, +2 reputação. Pelo menos ficam bonitos na mesa.", fx:{tech:4, rep:2}, flag:"books_bought", repeat:true},
+  {id:"networking", name:"Evento cyber sem palestra ruim", cost:5, desc:"+6 influência, +2 reputação, -2 sanidade social.", fx:{influence:6, rep:2, sanity:-2}, flag:"network_event", repeat:true},
+  {id:"automation", name:"Automatizar tarefa repetitiva", cost:8, desc:"-7 risco, +5 sanidade. O script trabalha enquanto você respira.", fx:{risk:-7, sanity:5, tech:2}, skill:"Automação", flag:"automation_done"},
+  {id:"legal", name:"Apoio jurídico preventivo", cost:9, desc:"-10 risco em GRC/compliance. Chato, caro e extremamente útil.", fx:{risk:-10, rep:3}, skill:"Noções jurídico-regulatórias", flag:"legal_support"},
+  {id:"edr", name:"Upgrade de telemetria", cost:11, desc:"-12 risco, +5 técnica. Agora pelo menos o ambiente grita com contexto.", fx:{risk:-12, tech:5}, skill:"Telemetria avançada", flag:"telemetry_upgrade"},
+  {id:"portfolio", name:"Portfólio público bem feito", cost:6, desc:"+7 reputação, +5 influência. Sem print de certificado torto.", fx:{rep:7, influence:5}, flag:"portfolio_store"},
+  {id:"sleep", name:"Dormir 8 horas", cost:3, desc:"+8 sanidade. Radical, perigoso, quase revolucionário.", fx:{sanity:8}, flag:"sleep_used", repeat:true}
+];
+
+
+function hasFlag(f){return !!state?.flags?.[f]}
+function addFlag(f){state.flags[f]=true}
+function incMemory(k,v=1){state.memory[k]=(state.memory[k]||0)+v}
+function hasSkill(s){return state.skills.includes(s)}
+function addSkill(s){
+  if(!state.skills.includes(s)){
+    state.skills.push(s);
+    state.history.unshift(`Skill desbloqueada: ${s}. Agora o caos tem um pouco mais de respeito.`);
+    beep("unlock");
+  }
+}
+function companyPressure(){
+  if(!state.company) return 0;
+  return Math.round((100-state.company.maturity)/12 + (50-state.company.budget)/18 + state.company.riskBias);
+}
+function careerTitle(){
+  const origin = origins[state.origin] || origins.support;
+  const list = origin.career;
+  let title = list.filter(([y])=>state.year>=y).at(-1)?.[1] || origin.role;
+
+  // Especialização por escolhas, substitui cargo genérico quando a pessoa muda de caminho.
+  const m = state.memory || {};
+  const tracks = [
+    ["appsecScore","AppSec Engineer"],
+    ["blueScore","Detection Engineer"],
+    ["grcScore","Consultor(a) GRC"],
+    ["cloudScore","Cloud Security Engineer"],
+    ["dfirScore","DFIR Analyst"],
+    ["offensiveScore","Pentester"]
+  ].sort((a,b)=>(m[b[0]]||0)-(m[a[0]]||0));
+  if(state.year>=6 && (m[tracks[0][0]]||0)>=2) title = tracks[0][1];
+  if(state.year>=9 && (m[tracks[0][0]]||0)>=3){
+    const senior = {
+      appsecScore:"Senior Product Security Engineer",
+      blueScore:"Threat Hunter",
+      grcScore:"Security Governance Lead",
+      cloudScore:"Cloud Security Architect",
+      dfirScore:"Incident Response Lead",
+      offensiveScore:"Red Team Operator"
+    };
+    title = senior[tracks[0][0]] || title;
+  }
+  return title;
+}
+
+/*
+  IMPORTANTE: alternativas foram reescritas para ficarem com tamanho parecido.
+  A correta não é a maior. Todas parecem plausíveis, mas só uma é tecnicamente melhor.
+*/
+const eventPool = [
+  {
+    id:"phishing_001",
+    tag:"INCIDENTE",
+    title:"Phishing com boleto emocionalmente convincente",
+    text:"O financeiro recebeu um e-mail com 'URGENTE_FINAL_AGORA.pdf.exe'. Três pessoas clicaram. Uma disse que clicou 'só para ver'. O comitê de segurança está respirando em um saco de papel.",
+    tech:"Conceitos: phishing, isolamento de endpoint, análise de IOC, reset de credenciais, MFA e comunicação de incidente.",
+    choices:[
+      {t:"Isolar endpoints e resetar acessos afetados",d:"Contenção rápida, evidência mínima e credenciais fora do jogo.",fx:{tech:5,rep:7,sanity:-4,risk:-10,money:-1,influence:2},flags:["good_ir"],memory:{incidentsHandled:1,blueScore:1,dfirScore:1},skill:"DFIR",good:true,fb:"Boa. Você reduziu janela de exposição, preservou evidências e evitou transformar phishing em série documental da Netflix."},
+      {t:"Enviar alerta geral para a empresa inteira",d:"Comunicação ajuda, mas sem contenção vira teatro com banner.",fx:{rep:1,sanity:-2,risk:6},flags:["awareness_only"],fb:"Fraco. Awareness sem contenção é guarda-chuva depois do tsunami."},
+      {t:"Apagar os e-mails e encerrar o chamado",d:"Silêncio bonito no ticket, risco vivo no ambiente.",fx:{rep:-8,sanity:-3,risk:16},flags:["hidden_incident","users_hide_incidents"],memory:{badDecisions:1},bad:true,fb:"Péssimo. Você removeu um sintoma e deixou a infecção com plano de carreira."},
+      {t:"Culpar publicamente quem clicou no arquivo",d:"Dá sensação de justiça, mas destrói reporte futuro.",fx:{rep:-6,influence:-2,risk:4,sanity:1},flags:["blamed_users","users_hide_incidents"],memory:{toxicMoves:1},fb:"Ruim. Cultura de culpa só ensina o usuário a esconder incidente. Parabéns, você treinou o adversário sem querer."}
+    ]
+  },
+  {
+    id:"career_001",
+    tag:"CARREIRA",
+    title:"Vaga remota pedindo 12 anos de Kubernetes, IA, OT e salário de abraço",
+    text:"Você encontrou uma vaga 'júnior' com 37 requisitos, inglês fluente, experiência em cloud, pentest, GRC, SOAR, forense e disponibilidade para trabalhar como se fosse dono sem receber dividendos.",
+    tech:"Conceitos: estratégia de carreira, portfólio, laboratório, leitura de vaga e priorização de trilha.",
+    choices:[
+      {t:"Montar lab e aplicar com lacunas honestas",d:"Portfólio real compensa parte da sopa de requisitos.",fx:{tech:6,rep:5,money:4,sanity:-3,influence:3},flags:["portfolio_built"],memory:{careerWins:1},skill:"Lab prático",good:true,fb:"Excelente. Você entendeu que vaga é lista de desejos, não escritura sagrada lavrada em cartório."},
+      {t:"Estudar todas as áreas ao mesmo tempo",d:"Parece garra, mas vira caos cognitivo com abas demais.",fx:{tech:5,sanity:-14,risk:2},flags:["burnout_seed"],memory:{overstudy:1},fb:"Perigoso. Aprender sem foco vira aba aberta no cérebro. Muitas abas. Chrome mental travando."},
+      {t:"Inflar currículo e torcer na entrevista",d:"Funciona até pedirem DNS, IAM ou evidência de projeto.",fx:{rep:-9,money:3,risk:9,sanity:-4},flags:["lied_resume"],memory:{badDecisions:1},bad:true,fb:"Horrível. Mentira técnica tem TTL curto e log eterno."},
+      {t:"Desistir até cumprir tudo da descrição",d:"Evita exposição, mas congela a evolução profissional.",fx:{sanity:2,rep:-2,money:-2},flags:["missed_job"],fb:"Conservador demais. Você se protegeu, mas também perdeu chance de aprender no processo."}
+    ]
+  },
+  {
+    id:"siem_001",
+    tag:"BLUE TEAM",
+    title:"SIEM gritando, mas ninguém sabe o que é normal",
+    text:"O SIEM gerou 800 alertas. Metade é ruído, parte parece lateral movement e o restante tem nome de regra copiada da internet em 2019. O SOC está praticando arqueologia operacional.",
+    tech:"Conceitos: baseline, tuning, casos de uso, priorização por risco, MITRE ATT&CK e qualidade de telemetria.",
+    choices:[
+      {t:"Criar baseline e ajustar regras por evidência",d:"Reduz ruído sem apagar sinal crítico do ambiente.",fx:{tech:7,rep:6,sanity:-5,risk:-11,influence:2},flags:["siem_tuned"],memory:{detections:1,blueScore:1},skill:"SIEM Tuning",good:true,fb:"Perfeito. Você trocou barulho por sinal. O SIEM parou de parecer micro-ondas possuído."},
+      {t:"Marcar quase tudo como severidade crítica",d:"Parece rigor, mas mata a priorização na primeira semana.",fx:{rep:-4,sanity:-8,risk:7},flags:["alert_fatigue"],memory:{badDecisions:1},bad:true,fb:"Ruim. Se tudo é crítico, nada é crítico. Inclusive sua próxima reunião."},
+      {t:"Desativar a regra mais barulhenta",d:"O silêncio melhora, a visibilidade talvez morra junto.",fx:{sanity:4,risk:12,rep:-5},flags:["blind_spot"],memory:{badDecisions:1},bad:true,fb:"Péssimo. Você não reduziu risco, só colocou fone de ouvido no incêndio."},
+      {t:"Abrir tickets para todas as equipes",d:"Espalha responsabilidade, mas sem contexto espalha pânico.",fx:{rep:-1,sanity:-2,risk:2},flags:["ticket_storm"],fb:"Mediano. Acionamento sem contexto só espalha ansiedade com número de protocolo."}
+    ]
+  },
+  {
+    id:"appsec_001",
+    tag:"APPSEC",
+    title:"API aceitando admin=true no corpo da requisição",
+    text:"Durante um teste, você percebe que a API confia no parâmetro enviado pelo cliente para definir privilégio. O dev diz que 'no front não aparece esse botão'. A segurança morreu um pouco por dentro.",
+    tech:"Conceitos: autorização server-side, IDOR/BOLA, validação, testes negativos e threat modeling.",
+    choices:[
+      {t:"Validar autorização no backend com teste",d:"Privilégio precisa ser decidido no servidor, não na tela.",fx:{tech:8,rep:7,risk:-13,sanity:-2,influence:2},flags:["authz_fixed"],memory:{appsecWins:1,appsecScore:1},skill:"Threat Modeling",good:true,fb:"Excelente. Você corrigiu a causa, não maquiou o botão. OWASP respirou aliviado por três segundos."},
+      {t:"Ocultar melhor o botão no frontend",d:"Ajuda na interface, mas não protege a requisição.",fx:{risk:16,rep:-7},flags:["frontend_security_theater","api_authz_open"],memory:{badDecisions:1},bad:true,fb:"Terrível. Frontend controla experiência, não privilégio. O Burp Suite acabou de rir em hexadecimal."},
+      {t:"Bloquear manualmente usuários suspeitos",d:"Pode conter abuso pontual, mas não corrige a falha.",fx:{risk:4,sanity:-5,rep:1},flags:["manual_blocking"],fb:"Insuficiente. Você tratou sintomas enquanto a autorização continuou distribuindo coroa de admin."},
+      {t:"Registrar issue para a próxima sprint",d:"Cria rastreabilidade, mas mantém o risco em produção.",fx:{rep:1,risk:9,sanity:-1},flags:["security_backlog_debt"],fb:"Fraco. Vulnerabilidade crítica no backlog é só uma CVE esperando assessoria de imprensa."}
+    ]
+  },
+  {
+    id:"cloud_001",
+    tag:"CLOUD",
+    title:"Bucket público com relatório sensível e nome 'backup_final_ok'",
+    text:"Uma varredura encontrou armazenamento público com dados internos. Alguém disse que era 'temporário'. Temporário em TI significa desde 2022 com dono desconhecido.",
+    tech:"Conceitos: CSPM, least privilege, classificação de dados, logs de acesso, exposição pública e resposta a vazamento.",
+    choices:[
+      {t:"Fechar acesso, revisar IAM e checar logs",d:"Contém exposição e verifica se houve acesso indevido.",fx:{tech:6,rep:8,risk:-14,sanity:-4,money:-1},flags:["cloud_exposure_fixed"],memory:{cloudWins:1,cloudScore:1},skill:"Cloud IAM",good:true,fb:"Boa. Você fechou a porta e verificou quem entrou. Isso é segurança, não decoração de console cloud."},
+      {t:"Renomear o bucket para parecer genérico",d:"Reduz vergonha visual, não reduz exposição pública.",fx:{risk:10,rep:-4},flags:["public_bucket_left","security_by_obscurity"],memory:{badDecisions:1},bad:true,fb:"Péssimo. Obscuridade não é controle. É só vergonha com URL."},
+      {t:"Tornar privado e não investigar acesso",d:"Fecha a porta, mas ignora quem já pode ter entrado.",fx:{risk:-3,rep:1,sanity:1},flags:["logs_not_checked"],fb:"Parcial. Você fechou a exposição, mas não sabe se o dado já virou souvenir."},
+      {t:"Agendar reunião antes de conter",d:"Alinha pessoas, mas deixa o vazamento respirando.",fx:{rep:-2,risk:8,sanity:-6},flags:["meeting_before_containment"],fb:"Ruim. Reunião não é contenção. Ata de reunião não revoga ACL."}
+    ]
+  },
+  {
+    id:"ransom_001",
+    tag:"DFIR",
+    title:"Ransomware sexta-feira, 18h13, porque o mal tem agenda",
+    text:"Endpoints começaram a criptografar arquivos. O backup existe, mas ninguém testou restore. O gestor pergunta se dá para 'só reiniciar'. A sala fica fria.",
+    tech:"Conceitos: contenção, segmentação, backup imutável/testado, cadeia de custódia, comunicação de crise e recuperação.",
+    choices:[
+      {t:"Conter rede e acionar resposta de crise",d:"Preserva evidência, reduz propagação e organiza decisão.",fx:{tech:8,rep:9,risk:-16,sanity:-8,money:-3,influence:4},flags:["ransom_handled","crisis_mature"],memory:{incidentsHandled:1,dfirScore:1,blueScore:1},skill:"Crisis Response",good:true,fb:"Excelente. Você não tentou negociar com o caos usando botão de power."},
+      {t:"Pagar resgate para acelerar retorno",d:"Pode parecer pragmático, mas cria risco e dependência.",fx:{money:-14,rep:-5,risk:8,sanity:-4},flags:["paid_ransom","extortion_profiled"],memory:{badDecisions:1},bad:true,fb:"Péssimo como default. Você financiou o problema e ainda não garantiu recuperação."},
+      {t:"Reiniciar servidores afetados",d:"Parece tentativa rápida, mas pode destruir artefatos.",fx:{risk:14,rep:-7,sanity:-2},flags:["evidence_destroyed"],memory:{badDecisions:1},bad:true,fb:"Horrível. Você pode perder artefatos e ainda dar segunda chance para o malware trabalhar."},
+      {t:"Aguardar o antivírus concluir sozinho",d:"Confia na ferramenta, mas abdica de resposta coordenada.",fx:{risk:18,rep:-8,sanity:-3},flags:["edr_magic_thinking"],memory:{badDecisions:1},bad:true,fb:"Não. Se EDR fosse varinha mágica, ransomware vendia curso de meditação."}
+    ]
+  },
+  {
+    id:"iam_001",
+    tag:"IAM",
+    title:"Conta de ex-colaborador ainda ativa com acesso privilegiado",
+    text:"Durante revisão, aparece uma conta de alguém que saiu há oito meses. Ela ainda acessa VPN, Git e painel cloud. O RH jura que mandou planilha.",
+    tech:"Conceitos: JML, RBAC, recertificação de acesso, PAM, MFA e governança de identidade.",
+    choices:[
+      {t:"Revogar acesso e corrigir fluxo JML",d:"Remove privilégio e ataca a causa do problema.",fx:{tech:6,rep:7,risk:-12,sanity:-3,influence:2},flags:["iam_process_fixed"],memory:{iamWins:1,grcScore:1,cloudScore:1},skill:"IAM Governance",good:true,fb:"Boa. Você fechou a conta e atacou o processo. Sem isso, amanhã nasce outro zumbi com VPN."},
+      {t:"Trocar a senha e manter a conta",d:"Reduz abuso imediato, mas mantém identidade indevida.",fx:{risk:7,rep:-2},flags:["zombie_account_risk"],bad:true,fb:"Ruim. Você não removeu privilégio, só fez manutenção no fantasma."},
+      {t:"Pedir revisão aos gestores por e-mail",d:"Pode ajudar, mas sem prazo vira decoração de inbox.",fx:{risk:8,sanity:-2},flags:["access_review_pending"],fb:"Fraco. Recertificação sem prazo e dono vira e-mail decorativo."},
+      {t:"Ignorar por falta de reclamação",d:"Ausência de chamado não prova ausência de risco.",fx:{risk:15,rep:-7},flags:["zombie_account_left"],memory:{badDecisions:1},bad:true,fb:"Péssimo. Ausência de reclamação não é ausência de risco. É só silêncio com credencial válida."}
+    ]
+  },
+  {
+    id:"grc_001",
+    tag:"GRC",
+    title:"Auditoria pergunta por evidência. Você tem prints soltos no WhatsApp",
+    text:"Chegou auditoria. Pedem evidência de controles, revisão de acesso, gestão de vulnerabilidades e plano de resposta. O time tem boas intenções e zero trilha organizada.",
+    tech:"Conceitos: evidência, governança, rastreabilidade, gestão de risco, controles e maturidade operacional.",
+    choices:[
+      {t:"Organizar evidência por controle e data",d:"Rastreabilidade melhora auditoria e operação recorrente.",fx:{rep:9,tech:4,risk:-8,sanity:-6,influence:4},flags:["evidence_program"],memory:{grcWins:1,grcScore:1},skill:"Evidence Management",good:true,fb:"Excelente. Você transformou caos em governança minimamente adulta. Quase dá para ouvir a planilha sorrindo."},
+      {t:"Enviar um ZIP com todos os prints",d:"Entrega material, mas sem contexto vira caça ao tesouro.",fx:{rep:-4,sanity:-3,risk:5},flags:["evidence_zip_chaos"],bad:true,fb:"Ruim. Auditoria não é caça ao tesouro, embora algumas empresas insistam."},
+      {t:"Responder que o controle existe na prática",d:"Pode ser verdade, mas sem evidência não sustenta nada.",fx:{rep:-8,risk:8},flags:["controls_no_evidence"],memory:{badDecisions:1},bad:true,fb:"Péssimo. 'Na prática' não passa auditoria. Nem terapia."},
+      {t:"Criar evidência retroativa",d:"Parece atalho, mas vira risco ético e jurídico.",fx:{rep:-16,risk:18,money:-4},flags:["fake_evidence"],memory:{badDecisions:1},bad:true,fb:"Gravíssimo. Fabricar evidência é transformar problema técnico em problema de compliance com gosto de processo."}
+    ]
+  },
+  {
+    id:"offensive_001",
+    tag:"OFENSIVO",
+    title:"Cliente pede pentest, mas só quer relatório bonito",
+    text:"O escopo é vago, a janela é curta e alguém perguntou se dá para 'não explorar nada para evitar risco'. Você sente o cheiro de validação performática.",
+    tech:"Conceitos: escopo, autorização, ROE, evidência, exploração controlada, impacto e comunicação executiva.",
+    choices:[
+      {t:"Definir ROE, limites e evidência antes do teste",d:"Sem regra de engajamento, pentest vira aventura jurídica.",fx:{tech:7,rep:7,risk:-9,sanity:-3,influence:3},flags:["roe_defined"],memory:{offensiveScore:1,careerWins:1},skill:"Rules of Engagement",good:true,fb:"Boa. Você colocou cerca no caos antes de soltar ferramenta com nome agressivo."},
+      {t:"Rodar scan agressivo sem validar janela",d:"Entrega achado rápido, talvez entregue indisponibilidade também.",fx:{tech:2,rep:-8,risk:14,sanity:-2},flags:["reckless_scan"],memory:{badDecisions:1,offensiveScore:1},bad:true,fb:"Ruim. Pentest sem coordenação é só incidente com contrato."},
+      {t:"Fazer relatório teórico sem testar nada",d:"Seguro para o ambiente, inútil para medir exposição real.",fx:{rep:-3,risk:6,money:2},flags:["paper_pentest"],fb:"Fraco. Relatório sem validação vira fanfic com severidade CVSS."},
+      {t:"Explorar tudo para provar capacidade",d:"Ego sobe, risco operacional também.",fx:{tech:4,rep:-10,risk:16,sanity:-4},flags:["overexploitation"],memory:{toxicMoves:1},bad:true,fb:"Péssimo. Red team bom controla impacto. Ego não é metodologia."}
+    ]
+  },
+  {
+    id:"linkedin_001",
+    tag:"REPUTAÇÃO",
+    title:"Seu post técnico viralizou — pelo motivo errado",
+    text:"Você publicou 'Zero Trust é quando ninguém confia em ninguém, inclusive no estagiário'. Viralizou. Agora tem gente pedindo mentoria e gente pedindo seu banimento conceitual.",
+    tech:"Conceitos: marca pessoal, responsabilidade técnica, comunidade, comunicação e credibilidade.",
+    choices:[
+      {t:"Corrigir ambiguidades e publicar thread técnica",d:"Transforma alcance em educação, não em seita de buzzword.",fx:{rep:7,influence:10,sanity:-2,money:2},flags:["good_public_brand"],memory:{careerWins:1},good:true,fb:"Boa. Você usou visibilidade para ensinar, não para abrir seita de buzzword."},
+      {t:"Brigar com todos nos comentários",d:"Engaja muito, mas queima confiança com recrutador.",fx:{influence:8,rep:-8,sanity:-5,risk:4},flags:["toxic_linkedin"],memory:{toxicMoves:1},bad:true,fb:"Péssimo. Você ganhou alcance e perdeu credibilidade. O algoritmo bateu palma. O recrutador fechou a aba."},
+      {t:"Apagar o post e sumir por meses",d:"Reduz exposição, mas também corta aprendizado público.",fx:{sanity:5,influence:-4,rep:-1},flags:["public_retreat"],fb:"Ok, mas defensivo. Às vezes descansar é necessário; só não deixe a vergonha virar plano de carreira."},
+      {t:"Vender curso relâmpago do tema",d:"Monetiza o caos, mas cobra juros na reputação.",fx:{money:12,influence:5,rep:-10,risk:5},flags:["course_grifter"],memory:{badDecisions:1},bad:true,fb:"Terrível. Monetizar confusão técnica é lucrativo até alguém pedir conteúdo."}
+    ]
+  }
+];
+
+const consequenceEvents = [
+  {
+    id:"cons_patch",
+    requires:["security_backlog_debt"],
+    minYear:4,
+    tag:"CONSEQUÊNCIA",
+    title:"A vulnerabilidade esquecida no backlog voltou",
+    text:"Lembra daquela correção que ficou para 'a próxima sprint'? Ela cresceu, fez networking e voltou com exploração ativa. O backlog acabou de ganhar sirene.",
+    tech:"Consequência persistente: dívida AppSec antiga alterou um evento futuro.",
+    choices:[
+      {t:"Corrigir e criar SLA de vulnerabilidade",d:"Resolve a falha e muda o processo que deixou passar.",fx:{tech:7,rep:5,risk:-12,sanity:-7},flags:["vuln_sla_created"],memory:{appsecScore:1},skill:"Vulnerability SLA",good:true,fb:"Boa recuperação. Você transformou vergonha em processo."},
+      {t:"Tratar como caso isolado urgente",d:"Apaga o fogo atual, mas deixa a fábrica de faísca.",fx:{risk:12,rep:-5,sanity:-3},flags:["repeat_vuln_cycle"],bad:true,fb:"Ruim. Você podou a erva daninha e regou a raiz."}
+    ]
+  },
+  {
+    id:"cons_users_hide",
+    requires:["users_hide_incidents"],
+    minYear:3,
+    tag:"CONSEQUÊNCIA",
+    title:"Usuários passaram a esconder incidentes",
+    text:"Depois de broncas públicas, as pessoas não reportam clique suspeito. O dwell time subiu e o SOC virou confessionário vazio.",
+    tech:"Consequência persistente: cultura de culpa reduziu visibilidade e aumentou risco.",
+    choices:[
+      {t:"Criar canal simples sem punição automática",d:"Recupera confiança e melhora telemetria humana.",fx:{rep:7,influence:4,risk:-10,sanity:-4},flags:["reporting_culture_fixed"],memory:{blueScore:1},good:true,fb:"Excelente. Você reduziu atrito e recuperou telemetria humana."},
+      {t:"Aumentar punição para quem atrasar reporte",d:"Parece controle, mas incentiva silêncio e medo.",fx:{rep:-10,risk:18,sanity:-4},flags:["toxic_security_culture"],bad:true,fb:"Péssimo. Você treinou silêncio operacional. O atacante agradece."}
+    ]
+  },
+  {
+    id:"cons_lied_resume",
+    requires:["lied_resume"],
+    minYear:3,
+    tag:"CONSEQUÊNCIA",
+    title:"Pedem liderança no tema que você inflou",
+    text:"Na entrevista você exagerou. Agora pediram arquitetura cloud com IAM, logging, threat model e resposta a incidente. O PowerPoint abriu em modo julgamento.",
+    tech:"Consequência persistente: mentira de carreira gerou risco profissional futuro.",
+    choices:[
+      {t:"Assumir lacuna e pedir revisão técnica",d:"Humildade reduz dano e acelera aprendizado real.",fx:{rep:3,tech:8,sanity:-6,risk:-5},flags:["resume_recovered"],skill:"Arquitetura segura",good:true,fb:"Boa. Você pagou a dívida com trabalho real."},
+      {t:"Copiar arquitetura pronta da internet",d:"Parece rápido, mas nasce sem contexto e sem dono.",fx:{rep:-14,risk:16,money:-2},flags:["architecture_disaster"],bad:true,fb:"Horrível. Você trocou síndrome do impostor por impostor com diagrama."}
+    ]
+  },
+  {
+    id:"cons_public_bucket",
+    requires:["public_bucket_left"],
+    minYear:4,
+    tag:"CONSEQUÊNCIA",
+    title:"O bucket renomeado apareceu indexado",
+    text:"A camuflagem falhou. Alguém indexou o armazenamento exposto e agora jurídico quer saber por que segurança por renomeação não consta na ISO.",
+    tech:"Consequência persistente: exposição cloud mal tratada virou crise de reputação.",
+    choices:[
+      {t:"Acionar resposta formal e revisar acessos",d:"Tarde, mas profissional e auditável.",fx:{rep:2,tech:5,risk:-9,sanity:-9,money:-5},flags:["breach_response_cloud"],memory:{cloudScore:1},good:true,fb:"Você não apagou o passado, mas reduziu o dano presente."},
+      {t:"Minimizar dizendo que era dado interno",d:"Sem análise, isso vira crise maior e mais cara.",fx:{rep:-15,risk:18,money:-6},flags:["breach_denial"],bad:true,fb:"Péssimo. Minimizar vazamento sem análise é convite para autópsia pública."}
+    ]
+  },
+  {
+    id:"cons_paid_ransom",
+    requires:["paid_ransom"],
+    minYear:5,
+    tag:"CONSEQUÊNCIA",
+    title:"O mesmo grupo voltou. Agora sabe que você paga",
+    text:"Depois do pagamento anterior, sua empresa entrou na lista de 'cliente recorrente' do crime. Parabéns: fidelidade sem cashback.",
+    tech:"Consequência persistente: pagamento de resgate aumentou perfil de extorsão futura.",
+    choices:[
+      {t:"Investir em backup, segmentação e crise",d:"Reduz probabilidade, impacto e improviso executivo.",fx:{tech:8,rep:6,risk:-15,sanity:-7,money:-7},flags:["ransom_resilience"],memory:{dfirScore:1,blueScore:1},skill:"Resiliência a ransomware",good:true,fb:"Boa. Você trocou cheque de pânico por capacidade real."},
+      {t:"Separar verba para próximos resgates",d:"Planejamento financeiro para ser extorquido de novo.",fx:{money:-10,rep:-8,risk:14},flags:["ransom_budget"],bad:true,fb:"Péssimo. Você criou assinatura premium de extorsão."}
+    ]
+  },
+  {
+    id:"cons_zombie_account",
+    requires:["zombie_account_left"],
+    minYear:4,
+    tag:"CONSEQUÊNCIA",
+    title:"Conta zumbi usada de madrugada",
+    text:"A conta do ex-colaborador apareceu autenticando fora do horário. Ninguém sabe se é atacante, automação esquecida ou o fantasma do onboarding malfeito.",
+    tech:"Consequência persistente: falha de IAM anterior virou suspeita de comprometimento.",
+    choices:[
+      {t:"Revogar, auditar logs e implantar JML",d:"Remove o acesso e corrige o ciclo de identidade.",fx:{tech:6,rep:6,risk:-13,sanity:-5},flags:["jml_fixed_after_incident"],memory:{grcScore:1},skill:"JML",good:true,fb:"Boa correção. Tarde, mas com controle de verdade."},
+      {t:"Bloquear IP e manter a conta ativa",d:"IP muda; privilégio esquecido continua perigoso.",fx:{risk:13,rep:-6},flags:["iam_theater"],bad:true,fb:"Ruim. IP muda. Conta privilegiada esquecida continua sendo presente para atacante."}
+    ]
+  },
+  {
+    id:"cons_fake_evidence",
+    requires:["fake_evidence"],
+    minYear:5,
+    tag:"CONSEQUÊNCIA",
+    title:"A evidência retroativa foi descoberta",
+    text:"A auditoria cruzou datas, logs e metadados. A evidência fabricada caiu igual castelo de PowerPoint. Agora o problema não é só técnico.",
+    tech:"Consequência persistente: decisão antiética virou risco jurídico e reputacional.",
+    choices:[
+      {t:"Assumir erro e abrir plano de remediação",d:"Dói, mas interrompe a bola de neve ética.",fx:{rep:-5,risk:-6,sanity:-10,money:-4},flags:["ethics_recovery"],good:true,fb:"Você sangrou reputação, mas evitou necrose institucional."},
+      {t:"Criar nova evidência para explicar a anterior",d:"Agora o problema virou fraude em camadas.",fx:{rep:-25,risk:25,money:-10,sanity:-8},flags:["compliance_disaster"],bad:true,fb:"Game over moral quase instantâneo. Auditoria não é RPG de ilusão."}
+    ]
+  },
+  {
+    id:"cons_good_brand",
+    requires:["good_public_brand"],
+    minYear:6,
+    tag:"OPORTUNIDADE",
+    title:"Seu conteúdo técnico trouxe palestra",
+    text:"A thread técnica virou referência. Agora te chamaram para falar sobre carreira e incident response. Sem vender milagre. Que conceito revolucionário.",
+    tech:"Consequência positiva: reputação pública boa gerou oportunidade futura.",
+    choices:[
+      {t:"Preparar palestra prática e honesta",d:"Autoridade sem picaretagem. Quase ilegal no LinkedIn.",fx:{rep:10,influence:12,money:6,sanity:-4},flags:["speaker_path"],memory:{careerWins:1},good:true,fb:"Excelente. Você ganhou influência sem sacrificar precisão técnica."},
+      {t:"Fazer palestra só com buzzwords",d:"A plateia sai animada e tecnicamente desnutrida.",fx:{influence:5,rep:-6,money:4},flags:["buzzword_speaker"],bad:true,fb:"Ruim. Você virou wallpaper humano de conferência."}
+    ]
+  }
+];
+
+let state = null, selected = null, currentEvent = null;
+
+function newState(){
+  const name = $("playerName").value.trim();
+  if(!name){toast("Digite seu nome, amor. O RH do caos não contrata entidade anônima."); return null}
+  const origin = $("origin").value;
+  const o = origins[origin];
+  let company = rand(companies);
+  const hardMode = !!$("hardMode")?.checked;
+  if(hardMode){
+    company = {...company, maturity:clamp(company.maturity-18), budget:clamp(company.budget-16), riskBias:company.riskBias+9, culture:company.culture+" + chefia em surto"};
+  }
+  return {
+    name, origin, company, hardMode, year:1, role:o.role, seed:o.seed, skills:[...o.skills],
+    tech:clamp(34+o.tech), rep:clamp(32+o.rep), sanity:clamp((hardMode?70:78)+o.sanity), money:clamp((hardMode?12:18)+o.money),
+    risk:clamp((hardMode?52:42) + company.riskBias), influence:12,
+    flags:{}, memory:{incidentsHandled:0,badDecisions:0,careerWins:0,toxicMoves:0},
+    usedEvents:[], usedConsequences:[], history:[], finished:false
+  };
+}
+function start(){
+  initAudio(); beep();
+  const s = newState(); if(!s) return;
+  state=s; selected=null;
+  state.history.unshift(`Ano 1: ${state.name} começou como ${state.role} na ${state.company.name}. Cultura: ${state.company.culture}. Stack: ${state.company.stack.join(", ")}. Salário inicial previsto: ${salaryByRole()}¢/ano.`);
+  showGame(); nextEvent();
+}
+function showGame(){
+  $("hero").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  render();
+}
+function render(){
+  if(!state) return;
+  const title = careerTitle();
+  state.role = title;
+  $("playerLabel").textContent = state.name;
+  $("careerLabel").textContent = `Ano ${state.year} · ${title} · ${state.company.name}`;
+  $("profileName").textContent = state.name;
+  $("profileRole").textContent = `${title} · ${state.company.name}`;
+  $("yearBadge").textContent = `ANO ${state.year}/12`;
+  $("mTech").textContent=state.tech; $("bTech").style.width=state.tech+"%";
+  $("mRep").textContent=state.rep; $("bRep").style.width=state.rep+"%";
+  $("mSanity").textContent=state.sanity; $("bSanity").style.width=state.sanity+"%";
+  $("mMoney").textContent=state.money; $("bMoney").style.width=state.money+"%";
+  $("mRisk").textContent=state.risk; $("bRisk").style.width=state.risk+"%";
+  $("mInfluence").textContent=state.influence; $("bInfluence").style.width=state.influence+"%";
+
+  const visibleFlags = Object.keys(state.flags).slice(-5);
+  $("skillList").innerHTML = [
+    ...state.skills.map(s=>`<span class="skill">${s}</span>`),
+    ...visibleFlags.map(f=>`<span class="skill" title="Memória narrativa">⚑ ${flagLabel(f)}</span>`)
+  ].join("");
+
+  $("timeline").innerHTML = state.history.slice(0,11).map(h=>{
+    const cls = h.includes("perdeu")||h.includes("caos")||h.includes("Game over")||h.includes("Péssimo")?"bad":h.includes("Boa")||h.includes("Excelente")||h.includes("Skill")||h.includes("Promoção")?"good":"warn";
+    return `<div class="tline-item ${cls}">${h}</div>`;
+  }).join("");
+
+  const availableJobs = baseJobs.map(j=>{
+    const okStats = Object.entries(j.min||{}).every(([k,v])=>state[k]>=v);
+    const okSkill = !j.skill || hasSkill(j.skill);
+    const unlocked = okStats && okSkill;
+    return {...j, unlocked};
+  });
+
+  $("jobs").innerHTML = `
+    <div class="job">
+      <div class="row"><b>${state.company.name}</b><small>${state.hardMode?'MODO DIFÍCIL':'EMPRESA ATUAL'}</small></div>
+      <p>Maturidade ${state.company.maturity}/100 · Budget ${state.company.budget}/100 · Cultura: ${state.company.culture}. Pressão operacional: ${companyPressure()}.</p>
+    </div>
+    <div class="job">
+      <div class="row"><b>Cargo atual</b><small>DINÂMICO</small></div>
+      <p>${title}. Começa pela origem escolhida e evolui por ano, decisões e trilhas. Nada de ficar Suporte Júnior eternamente preso no limbo do crachá.</p>
+    </div>
+    <div class="job">
+      <div class="row"><b>Renda anual estimada</b><small>+${salaryByRole()}¢/ano</small></div>
+      <p>Você recebe dinheiro ao avançar de ano. Reputação, cargo, empresa, modo difícil e vexames operacionais alteram o valor. Capitalismo cyber com logs.</p>
+    </div>
+    ${state.sanity<=25?`<div class="panic-banner">🚨 SANIDADE CRÍTICA: chama o psiquiatra. Burnout não é badge, é incidente humano.</div>`:""}
+    ${availableJobs.map(j=>`<div class="job" style="${j.unlocked?'border-color:rgba(52,211,153,.38)':'opacity:.72'}"><div class="row"><b>${j.unlocked?'✅ ':'🔒 '}${j.title}</b><small>${j.req}</small></div><p>${j.text}</p></div>`).join("")}
+  `;
+
+  document.body.classList.toggle("low-sanity", state.sanity<=25);
+
+  const unlocked = achievementsCatalog.filter(a=>a.test(state));
+  state.achievements = unlocked.map(a=>a.id);
+  $("achievements").innerHTML = achievementsCatalog.map(a=>{
+    const ok = unlocked.some(u=>u.id===a.id);
+    return `<span class="achievement ${ok?'unlocked':''}">${ok?'🏆':'🔒'} ${a.name}</span>`;
+  }).join("");
+
+  $("shop").innerHTML = shopCatalog.map(item=>{
+    const bought = state.flags[item.flag] && !item.repeat;
+    const disabled = bought || state.money < item.cost;
+    return `<button class="shop-item" ${disabled?'disabled style="opacity:.55;cursor:not-allowed"':''} onclick="buyShopItem('${item.id}')">
+      <b>${bought?'✅ ':''}${item.name}<span>${item.cost}¢</span></b>
+      <p>${item.desc}</p>
+    </button>`;
+  }).join("");
+}
+function flagLabel(f){
+  const labels = {
+    hidden_incident:"incidente escondido", users_hide_incidents:"usuários escondem incidentes", lied_resume:"mentira no CV",
+    security_backlog_debt:"dívida AppSec", public_bucket_left:"bucket exposto", paid_ransom:"pagou resgate",
+    zombie_account_left:"conta zumbi", fake_evidence:"evidência falsa", siem_tuned:"SIEM tunado",
+    portfolio_built:"portfólio real", good_public_brand:"marca técnica boa", toxic_linkedin:"LinkedIn tóxico",
+    appsec_track:"trilha AppSec", blue_track:"trilha Blue", grc_track:"trilha GRC", cloud_track:"trilha Cloud",
+    dfir_track:"trilha DFIR", offensive_track:"trilha ofensiva"
+  };
+  return labels[f] || f.replaceAll("_"," ");
+}
+function chooseEvent(){
+  const eligibleCons = consequenceEvents.filter(e =>
+    !state.usedConsequences.includes(e.id) &&
+    state.year >= (e.minYear||1) &&
+    (e.requires||[]).every(hasFlag)
+  );
+  if(eligibleCons.length && Math.random() < 0.72) return {...rand(eligibleCons), isConsequence:true};
+
+  let pool = eventPool.filter(e => !state.usedEvents.includes(e.id));
+  if(!pool.length){ state.usedEvents=[]; pool=[...eventPool]; }
+
+  let weighted = [];
+  pool.forEach(e=>{
+    let weight = 1;
+    if(state.company.stack.includes("Cloud") && e.tag==="CLOUD") weight+=2;
+    if(state.company.stack.includes("APIs") && e.tag==="APPSEC") weight+=2;
+    if(state.company.stack.includes("AD") && e.tag==="IAM") weight+=2;
+    if(state.seed==="offensive" && e.tag==="OFENSIVO") weight+=3;
+    if(state.seed==="appsec" && e.tag==="APPSEC") weight+=2;
+    if(state.seed==="grc" && e.tag==="GRC") weight+=2;
+    if(state.seed==="blue" && (e.tag==="BLUE TEAM" || e.tag==="DFIR")) weight+=2;
+    if(hasFlag("alert_fatigue") && e.tag==="BLUE TEAM") weight+=1;
+    for(let i=0;i<weight;i++) weighted.push(e);
+  });
+  return {...rand(weighted), isConsequence:false};
+}
+function nextEvent(){
+  if(state.year>12){finish();return}
+  selected=null;
+  currentEvent = JSON.parse(JSON.stringify(chooseEvent()));
+  currentEvent.choices = shuffle(currentEvent.choices);
+  if(currentEvent.isConsequence) state.usedConsequences.push(currentEvent.id);
+  else state.usedEvents.push(currentEvent.id);
+
+  $("feedback").classList.add("hidden");
+  const consequenceBadge = currentEvent.isConsequence ? `<div class="tech-strip" style="border-color:rgba(251,191,36,.38);background:rgba(251,191,36,.08);color:#fff7d6">⚠ Evento desbloqueado por decisão anterior. Sim, o jogo está lembrando suas escolhas. Auditoria também.</div>` : "";
+  $("eventCard").innerHTML = `
+    <span class="event-tag">● ${currentEvent.tag}</span>
+    <h3 class="event-title">${currentEvent.title}</h3>
+    <p class="event-text">${currentEvent.text}</p>
+    <div class="tech-strip">${currentEvent.tech}</div>
+    ${consequenceBadge}
+  `;
+  $("choices").innerHTML = currentEvent.choices.map((c,i)=>`
+    <button class="choice" data-i="${i}">
+      <b>${c.t}</b>
+      <p>${c.d}</p>
+      <small>Opção ${i+1}</small>
+    </button>
+  `).join("");
+  document.querySelectorAll(".choice").forEach(btn=>{
+    btn.onclick=()=>{
+      beep("click");
+      document.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selected=Number(btn.dataset.i);
+    };
+  });
+  render();
+}
+function applyFx(fx){
+  const pressure = companyPressure();
+  for(const [k,v] of Object.entries(fx||{})){
+    let value = v;
+    if(k==="risk" && v>0) value += Math.max(0, Math.round(pressure/3));
+    if(k==="sanity" && v<0 && state.company.culture.includes("move fast")) value -= 1;
+    state[k] = clamp((state[k]||0)+value);
+  }
+  state.risk = clamp(state.risk + Math.max(0, Math.round(pressure/5)));
+  if(state.company.budget < 30) state.money = clamp(state.money - 1);
+}
+function applyDecisionMeta(c){
+  (c.flags||[]).forEach(addFlag);
+  if(c.memory){
+    Object.entries(c.memory).forEach(([k,v])=>incMemory(k,v));
+  }
+  if(c.skill && c.good) addSkill(c.skill);
+
+  if((state.memory.badDecisions||0) >= 3) addFlag("pattern_bad_judgment");
+  if((state.memory.toxicMoves||0) >= 2) addFlag("toxic_reputation");
+  if((state.memory.incidentsHandled||0) >= 2) addFlag("incident_responder");
+  if((state.memory.careerWins||0) >= 2) addFlag("career_momentum");
+
+  const tracks = ["appsec","blue","grc","cloud","dfir","offensive"];
+  tracks.forEach(t=>{
+    if((state.memory[t+"Score"]||0)>=2) addFlag(t+"_track");
+  });
+}
+function maybePromote(prevRole){
+  const now = careerTitle();
+  if(now !== prevRole){
+    state.history.unshift(`Promoção/virada de carreira: ${prevRole} → ${now}. Finalmente o crachá parou de mentir.`);
+  }
+}
+function decide(){
+  initAudio();
+  if(selected===null){toast("Escolha uma decisão. Ficar olhando alerta também é decisão, só que ruim.");return}
+  const prevRole = careerTitle();
+  const c = currentEvent.choices[selected];
+  applyFx(c.fx);
+  applyDecisionMeta(c);
+  const quality = c.good ? "good" : c.bad ? "bad" : "warn";
+  beep(c.good?"good":c.bad?"bad":"click");
+
+  let extra = "";
+  const newConsCount = consequenceEvents.filter(e => !state.usedConsequences.includes(e.id) && (e.requires||[]).some(f=>(c.flags||[]).includes(f))).length;
+  if(newConsCount){
+    extra = `<br><br><b>Memória ativada:</b> esta decisão pode desbloquear consequência futura. O jogo anotou. Sem amnésia corporativa.`;
+  }
+
+  $("feedback").className = `feedback-box ${quality}`;
+  $("feedback").innerHTML = `<b>${c.good?"Boa decisão.":c.bad?"Decisão digna de post-mortem.":"Decisão parcialmente defensável."}</b><br>${c.fb}${extra}`;
+  $("feedback").classList.remove("hidden");
+
+  const consequenceTxt = currentEvent.isConsequence ? "Consequência de escolha passada" : "Evento";
+  state.history.unshift(`Ano ${state.year}: ${consequenceTxt} — ${c.t}`);
+  checkGameOver();
+  if(state.finished) return;
+  state.year++;
+  maybePromote(prevRole);
+  annualIncome();
+  save(false);
+  render();
+  setTimeout(()=>nextEvent(), 1200);
+}
+function study(){
+  initAudio(); beep("good");
+  if(state.money<=0){toast("Sem dinheiro para curso/lab. Bem-vindo(a) ao capitalismo educacional cyber."); return}
+  const prevRole = careerTitle();
+  state.money=clamp(state.money-2);
+  state.tech=clamp(state.tech+5);
+  state.sanity=clamp(state.sanity-3);
+  incMemory("study",1);
+  if((state.memory.study||0)===2) addSkill("Fundamentos sólidos");
+  if((state.memory.study||0)===4) addSkill("Especialização prática");
+  state.history.unshift(`Ano ${state.year}: estudou na raça. Técnica subiu, sanidade pediu demissão parcial.`);
+  maybePromote(prevRole);
+  save(false); render();
+}
+
+
+function salaryByRole(){
+  const role = careerTitle();
+  let base = 4 + Math.floor(state.year/2) + (state.company.salary||3);
+  if(/Estagi|Trainee|Entusiasta/.test(role)) base = 3 + (state.company.salary||2);
+  else if(/Júnior|Junior|N1/.test(role)) base = 5 + (state.company.salary||3);
+  else if(/Pleno|Analista|Pentester|AppSec|GRC/.test(role)) base = 8 + (state.company.salary||3);
+  else if(/Sênior|Senior|Lead|Hunter|Architect|Arquiteto|Commander|Principal|Red Team/.test(role)) base = 12 + (state.company.salary||4);
+  else if(/CISO|Líder|Coordenador|Estrategista/.test(role)) base = 15 + (state.company.salary||5);
+
+  if(state.hardMode) base = Math.max(2, base-2);
+  if(state.rep >= 70) base += 3;
+  if(state.influence >= 60) base += 2;
+  if(state.risk >= 75) base -= 2;
+  if(state.sanity <= 25) base -= 1;
+  return Math.max(1, base);
+}
+
+function annualIncome(){
+  const salary = salaryByRole();
+  let bonus = 0;
+  let note = `Salário anual: +${salary}¢`;
+  if(state.rep >= 65 && state.risk < 55){ bonus += 3; note += " · bônus por reputação"; }
+  if(state.flags.career_momentum){ bonus += 2; note += " · momentum de carreira"; }
+  if(state.flags.toxic_reputation || state.flags.pattern_bad_judgment){ bonus -= 3; note += " · desconto por vergonha operacional"; }
+  if(state.hardMode){ bonus -= 1; note += " · imposto do modo difícil"; }
+  const total = Math.max(1, salary + bonus);
+  state.money = clamp(state.money + total);
+  state.history.unshift(`${note}. Total recebido: +${total}¢.`);
+  return total;
+}
+
+function buyShopItem(id){
+  initAudio();
+  const item = shopCatalog.find(x=>x.id===id);
+  if(!item || !state) return;
+  if(state.flags[item.flag] && !item.repeat) return;
+  if(state.money < item.cost){
+    toast("Dinheiro insuficiente. Cyber também cobra boleto, infelizmente.");
+    return;
+  }
+  state.money = clamp(state.money - item.cost);
+  applyFx(item.fx);
+  if(item.repeat) incMemory(item.flag,1); else addFlag(item.flag);
+  if(item.skill) addSkill(item.skill);
+  state.history.unshift(`Loja de carreira: comprou ${item.name}. ${item.desc}`);
+  beep("good");
+  save(false);
+  render();
+}
+window.buyShopItem = buyShopItem;
+
+function checkGameOver(){
+  const fired = state.rep <= 8 && state.risk >= 72;
+  const burnout = state.sanity <= 0;
+  const catastrophicRisk = state.risk >= 100;
+  const complianceCollapse = hasFlag("compliance_disaster");
+  const ethicalCrash = hasFlag("fake_evidence") && state.rep < 18;
+  const moneyCrash = state.money <= 0 && state.year > 4 && state.rep < 35;
+
+  if(complianceCollapse || ethicalCrash || fired || burnout || catastrophicRisk || state.rep<=0 || moneyCrash){
+    state.finished=true;
+    let reason = "acúmulo de decisões questionáveis";
+    let code = "generic_fail";
+    if(burnout){ reason = "burnout nível kernel panic — chama o psiquiatra!"; code="burnout"; }
+    else if(fired){ reason = "demissão por risco alto e reputação em queda livre"; code="fired"; }
+    else if(catastrophicRisk){ reason = "risco operacional explodiu em produção"; code="catastrophe"; }
+    else if(complianceCollapse || ethicalCrash){ reason = "colapso ético/compliance"; code="ethics"; }
+    else if(moneyCrash){ reason = "falência financeira com crachá corporativo"; code="money"; }
+    else if(state.rep<=0){ reason = "reputação zerou igual SLA em fornecedor ruim"; code="reputation"; }
+
+    state.failCode = code;
+    state.history.unshift(`Game over: ${reason}.`);
+    save(false); render();
+    setTimeout(()=>finish(true, reason), 300);
+  }
+}
+function endingTitle(score){
+  const m = state.memory || {};
+  const flags = state.flags || {};
+
+  // Finais ruins/irônicos que podem acontecer mesmo chegando ao ano 12.
+  if(state.sanity < 18) return "Burnout Premium — chama o psiquiatra!";
+  if(state.rep < 22) return "Profissional tecnicamente vivo, reputacionalmente em coma";
+  if(state.risk > 82) return "Sobrevivente do Incêndio que você mesmo terceirizou";
+  if(state.money < 8 && state.tech > 70) return "Gênio Técnico com Saldo de Estagiário";
+  if(flags.course_grifter || flags.buzzword_speaker) return "Guru de buzzword com Wi‑Fi instável";
+  if(flags.toxic_reputation || flags.toxic_linkedin) return "Influencer Cyber cancelado em produção";
+  if(flags.pattern_bad_judgment) return "Especialista em Post-Mortem Próprio";
+  if(flags.paper_pentest) return "Pentester de PDF com CVSS emocional";
+  if(flags.ransom_budget) return "Gerente de Assinatura Premium de Extorsão";
+
+  // Finais de estagnação.
+  if(score < 330) return "Carreira Estagnada: muito alerta, pouca evolução";
+  if(state.year >= 12 && state.tech < 52 && state.influence < 35) return "Analista Eterno da Fila Sem Fim";
+  if(state.year >= 12 && m.study >= 4 && state.rep < 40) return "Estudou tudo, aplicou pouco, sofreu muito";
+
+  // Finais por trilha.
+  if(flags.appsec_track && score > 400) return "Principal AppSec — o backend finalmente aprendeu a desconfiar";
+  if(flags.blue_track && flags.incident_responder && score > 390) return "Threat Hunter Sênior — detector de caos com olheira";
+  if(flags.grc_track && score > 380) return "Governança Cyber — transformou bagunça em evidência";
+  if(flags.cloud_track && score > 375) return "Cloud Security Architect — fechador oficial de bucket público";
+  if(flags.dfir_track && score > 375) return "Incident Commander — frio(a), técnico(a), levemente quebrado(a)";
+  if(flags.offensive_track && score > 370) return "Red Teamer com ROE e ego sob controle";
+  if(flags.speaker_path && state.influence > 65) return "Referência Pública em Cyber sem vender fumaça";
+  if(flags.career_momentum && score > 410) return "Carreira em Ascensão — do caos ao respeito";
+
+  // Finais executivos/lendários.
+  if(score > 470 && state.rep > 75 && state.influence > 60) return "CISO Lendário(a) com terapia agendada";
+  if(score > 430) return "Lenda Cyber com sanidade residual";
+  if(score > 360) return "Especialista competente e levemente traumatizado(a)";
+  return "Sobrevivente cyber com sequelas operacionais";
+}
+
+function failureNarrative(reason){
+  const code = state.failCode || "generic_fail";
+  const map = {
+    burnout: {
+      title:"Burnout detectado — chama o psiquiatra!",
+      text:"Sua sanidade chegou a zero. Você tentou segurar incidente, estudo, reunião, alerta, LinkedIn e gestor pedindo 'só uma olhadinha'. O corpo abriu chamado crítico e ninguém pôde ignorar."
+    },
+    fired: {
+      title:"Demissão com reunião de 15 minutos",
+      text:"Risco alto, reputação baixa e histórico complicado. O RH chamou de 'reestruturação', mas o SIEM sabe a verdade."
+    },
+    catastrophe: {
+      title:"Incidente catastrófico",
+      text:"O risco operacional passou do limite. Produção caiu, jurídico acordou e alguém perguntou se tinha backup testado. Silêncio constrangedor."
+    },
+    ethics: {
+      title:"Colapso ético/compliance",
+      text:"A tentativa de maquiar evidência virou problema maior que a falha original. Técnica sem ética é só gambiarra com risco jurídico."
+    },
+    money: {
+      title:"Falência financeira com crachá",
+      text:"Você até tentou evoluir, mas ficou sem dinheiro, sem apoio e com reputação baixa. Mercado cyber também cobra boleto, infelizmente."
+    },
+    reputation: {
+      title:"Reputação evaporou",
+      text:"A comunidade, o time e os gestores perderam confiança. Em cyber, credibilidade demora anos para subir e dois prints para cair."
+    },
+    generic_fail: {
+      title:"Fim prematuro da jornada",
+      text:"A soma das escolhas criou um caminho difícil demais para sustentar. O jogo lembrou de tudo, inclusive daquilo que você preferia chamar de 'fase de aprendizado'."
+    }
+  };
+  return map[code] || {title:"Fim prematuro da jornada", text:reason};
+}
+
+function careerSummary(){
+  const flags = state.flags || {};
+  const m = state.memory || {};
+  const parts = [];
+  if(flags.appsec_track) parts.push("AppSec");
+  if(flags.blue_track) parts.push("Blue Team");
+  if(flags.grc_track) parts.push("GRC");
+  if(flags.cloud_track) parts.push("Cloud Security");
+  if(flags.dfir_track) parts.push("DFIR/IR");
+  if(flags.offensive_track) parts.push("Ofensivo");
+  if(!parts.length) parts.push("Generalista sobrevivente");
+  const style = m.badDecisions >= 3 ? "caótica" : m.careerWins >= 2 ? "ascendente" : state.sanity < 25 ? "exausta" : "equilibrada";
+  return `${parts.join(" + ")} · trajetória ${style}`;
+}
+function finish(failed=false, reason=""){
+  state.finished=true; save(false);
+  const score = Math.round((state.tech*1.3)+(state.rep*1.2)+(state.influence*.8)+(state.money*.5)+(100-state.risk)+(state.sanity*.7)+(Object.keys(state.flags).length*1.5));
+  const title = endingTitle(score);
+  const ok = !failed && score>=330 && state.sanity>=18 && state.rep>=22 && state.risk<=88;
+  if(ok) confetti();
+  beep(ok?"good":"bad");
+  const flags = Object.keys(state.flags).slice(-8).map(flagLabel);
+  const summary = careerSummary();
+
+  $("modal").classList.remove("hidden");
+  if(ok){
+    $("modalContent").innerHTML = `
+      <h2>${title}</h2>
+      <p>${state.name}, você chegou ao fim do CyberLife 2026 com score <b>${score}</b>. O resultado não é único: dependeu da origem, empresa, escolhas, flags, sanidade, reputação e risco acumulado.</p>
+      <p><b>Cargo final:</b> ${careerTitle()}. <b>Trilha:</b> ${summary}. <b>Empresa:</b> ${state.company.name}.</p>
+      <p><b>Memórias do jogo:</b> ${flags.length?flags.join(", "):"nenhuma tragédia memorável, o que já é milagre"}.</p>
+      <div class="cert" id="certificateCard">
+        <div class="brand">BE SAFE · CYBERLIFE 2026 · MULTI-ENDING ENGINE</div>
+        <h3>Certificado de Sobrevivência Cyber</h3>
+        <div class="name">${escapeHtml(state.name)}</div>
+        <p>Concluiu a simulação como <b>${escapeHtml(careerTitle())}</b>, com final <b>${escapeHtml(title)}</b>, enfrentando SOC, AppSec, Cloud, IAM, DFIR, GRC, risco operacional, carreira e sanidade corporativa.</p>
+        <div class="cert-stats">
+          <span>Score ${score}</span><span>Técnica ${state.tech}</span><span>Reputação ${state.rep}</span><span>Sanidade ${state.sanity}</span><span>Risco ${state.risk}</span>
+        </div>
+      </div>
+      <div class="report-grid">
+        <div class="report-card"><b>Relatório final</b><p><b>Trajetória:</b> ${summary}</p><p><b>Conquistas:</b> ${(state.achievements||[]).length}/${achievementsCatalog.length}</p></div>
+        <div class="report-card"><b>Melhores decisões</b><ul>${state.history.filter(h=>h.includes("Boa")||h.includes("Excelente")||h.includes("Skill")||h.includes("Promoção")).slice(0,4).map(h=>`<li>${h}</li>`).join("") || "<li>Sobreviveu, o que já é um evento estatístico.</li>"}</ul></div>
+        <div class="report-card"><b>Pontos de atenção</b><ul>${state.history.filter(h=>h.includes("Decisão")||h.includes("Game over")||h.includes("caos")).slice(0,4).map(h=>`<li>${h}</li>`).join("") || "<li>Nenhum desastre grande registrado. Suspeito, mas aceito.</li>"}</ul></div>
+        <div class="report-card"><b>Lições aprendidas</b><p>Contenção antes de reunião, evidência antes de opinião, sanidade antes de virar alerta humano.</p></div>
+      </div>
+      <button class="btn primary" onclick="downloadCertificatePNG()">Baixar certificado PNG</button>
+      <button class="btn secondary" onclick="location.reload()">Jogar novamente</button>
+    `;
+  } else {
+    const fail = failureNarrative(reason);
+    $("modalContent").innerHTML = `
+      <h2>${fail.title}</h2>
+      <p>${state.name}, sua jornada terminou por <b>${reason || title}</b>.</p>
+      <p>${fail.text}</p>
+      <p><b>Cargo no momento da queda:</b> ${careerTitle()}. <b>Trilha:</b> ${summary}. <b>Empresa:</b> ${state.company.name}.</p>
+      <p><b>Diagnóstico ácido:</b> técnica ajuda, mas sanidade, reputação e ética também são controles críticos. Não adianta fechar CVE e abrir colapso humano.</p>
+      <div class="report-grid">
+        <div class="report-card"><b>Relatório da queda</b><p><b>Sanidade:</b> ${state.sanity} · <b>Risco:</b> ${state.risk} · <b>Reputação:</b> ${state.rep}</p></div>
+        <div class="report-card"><b>O que mais pesou</b><ul>${Object.keys(state.flags).slice(-5).map(f=>`<li>${flagLabel(f)}</li>`).join("") || "<li>O caos foi genérico, mas eficiente.</li>"}</ul></div>
+      </div>
+      <button class="btn primary" onclick="resetGame()">Refazer vida cyber</button>
+    `;
+  }
+}
+function save(showToast=true){
+  localStorage.setItem(saveKey, JSON.stringify(state));
+  if(showToast) toast("Progresso salvo no navegador. Agora com memória longa, infelizmente para decisões ruins também.");
+}
+function load(){
+  const raw=localStorage.getItem(saveKey);
+  if(!raw){toast("Nenhum save encontrado. O passado foi arquivado sem retenção.");return}
+  state=JSON.parse(raw);
+
+  state.flags = state.flags || {};
+  state.memory = state.memory || {incidentsHandled:0,badDecisions:0,careerWins:0,toxicMoves:0};
+  state.usedEvents = state.usedEvents || [];
+  state.usedConsequences = state.usedConsequences || [];
+  state.company = state.company || rand(companies);
+  if(!state.origin) state.origin = "support";
+  state.hardMode = !!state.hardMode;
+  state.achievements = state.achievements || [];
+
+  showGame();
+  nextEvent();
+}
+function resetGame(){
+  localStorage.removeItem(saveKey);
+  location.reload();
+}
+window.resetGame=resetGame;
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]));
+}
+function toast(msg){
+  const old=document.querySelector(".toast"); if(old) old.remove();
+  const t=document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3300);
+}
+function confetti(){
+  const canvas=$("fxCanvas"), ctx=canvas.getContext("2d");
+  let W=canvas.width=innerWidth,H=canvas.height=innerHeight;
+  const parts=Array.from({length:180},()=>({x:Math.random()*W,y:-20-Math.random()*H*.4,vx:(Math.random()-.5)*7,vy:2+Math.random()*6,s:5+Math.random()*7,r:Math.random()*Math.PI,c:rand(["#a855f7","#ec4899","#22d3ee","#34d399","#f5d0fe"])}));
+  let frames=0;
+  function loop(){
+    ctx.clearRect(0,0,W,H); frames++;
+    parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.r+=.1;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.65);ctx.restore();});
+    if(frames<210) requestAnimationFrame(loop); else ctx.clearRect(0,0,W,H);
+  }
+  loop();
+}
+
+/* PNG CERTIFICATE DOWNLOAD — offline, sem biblioteca externa */
+async function downloadCertificatePNG(){
+  const cert = $("certificateCard");
+  if(!cert){ toast("Certificado ainda não existe. Sem final, sem PNG. A auditoria agradece."); return; }
+
+  const w = 1200, h = 760;
+  const name = escapeHtml(state.name);
+  const role = escapeHtml(careerTitle());
+  const score = Math.round((state.tech*1.3)+(state.rep*1.2)+(state.influence*.8)+(state.money*.5)+(100-state.risk)+(state.sanity*.7)+(Object.keys(state.flags).length*1.5));
+  const issue = new Date().toLocaleDateString("pt-BR");
+  const ending = escapeHtml(endingTitle(score));
+
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f7f0ff"/>
+        <stop offset="45%" stop-color="#efe0ff"/>
+        <stop offset="100%" stop-color="#d8b4fe"/>
+      </linearGradient>
+      <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ec4899"/>
+        <stop offset="50%" stop-color="#a855f7"/>
+        <stop offset="100%" stop-color="#22d3ee"/>
+      </linearGradient>
+      <filter id="shadow"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#4c1d95" flood-opacity=".25"/></filter>
+    </defs>
+    <rect width="100%" height="100%" fill="#0b0216"/>
+    <rect x="40" y="40" width="${w-80}" height="${h-80}" rx="38" fill="url(#bg)" stroke="url(#line)" stroke-width="10" filter="url(#shadow)"/>
+    <rect x="72" y="72" width="${w-144}" height="${h-144}" rx="28" fill="none" stroke="#7c3aed" stroke-opacity=".28" stroke-width="3"/>
+    <circle cx="600" cy="154" r="54" fill="url(#line)" opacity=".92"/>
+    <text x="600" y="171" text-anchor="middle" font-size="48">⚡</text>
+    <text x="600" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#7c3aed" letter-spacing="7">BE SAFE · CYBERLIFE 2026</text>
+    <text x="600" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="54" font-weight="900" fill="#160622">Certificado de Sobrevivência Cyber</text>
+    <text x="600" y="397" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" font-weight="900" fill="#581c87">${name}</text>
+    <line x1="300" y1="420" x2="900" y2="420" stroke="#7c3aed" stroke-opacity=".28" stroke-width="3"/>
+    <text x="600" y="480" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#2e1748">concluiu a simulação como ${role}</text>
+    <text x="600" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#3b2454">Final: ${ending}</text>
+    <text x="600" y="550" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#3b2454">SOC, AppSec, Cloud, IAM, DFIR, GRC, carreira e sanidade corporativa.</text>
+    <g font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#4c1d95">
+      <rect x="230" y="590" width="150" height="46" rx="23" fill="#ffffff" opacity=".52" stroke="#7c3aed" stroke-opacity=".25"/>
+      <text x="305" y="621" text-anchor="middle">Score ${score}</text>
+      <rect x="400" y="590" width="150" height="46" rx="23" fill="#ffffff" opacity=".52" stroke="#7c3aed" stroke-opacity=".25"/>
+      <text x="475" y="621" text-anchor="middle">Técnica ${state.tech}</text>
+      <rect x="570" y="590" width="150" height="46" rx="23" fill="#ffffff" opacity=".52" stroke="#7c3aed" stroke-opacity=".25"/>
+      <text x="645" y="621" text-anchor="middle">Rep ${state.rep}</text>
+      <rect x="740" y="590" width="230" height="46" rx="23" fill="#ffffff" opacity=".52" stroke="#7c3aed" stroke-opacity=".25"/>
+      <text x="855" y="621" text-anchor="middle">Emitido ${issue}</text>
+    </g>
+    <text x="600" y="690" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="800" fill="#7c3aed" opacity=".75">Mariana BS · Be Safe · Consequence Engine</text>
+  </svg>`;
+
+  const blob = new Blob([svg], {type:"image/svg+xml;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = ()=>{
+    const canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img,0,0);
+    URL.revokeObjectURL(url);
+    const png = canvas.toDataURL("image/png");
+    const a = document.createElement("a");
+    a.href = png;
+    a.download = `certificado-cyberlife-${state.name.replace(/[^a-z0-9]+/gi,"_").toLowerCase()}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast("Certificado PNG baixado. Agora dá para postar sem pedir desculpa para o layout.");
+  };
+  img.onerror = ()=>{
+    URL.revokeObjectURL(url);
+    toast("Não consegui renderizar o PNG neste navegador. Tente abrir no Chrome/Edge desktop.");
+  };
+  img.src = url;
+}
+window.downloadCertificatePNG = downloadCertificatePNG;
+
+$("startBtn").onclick=start;
+$("continueBtn").onclick=()=>{initAudio(); beep(); load();};
+$("saveBtn").onclick=()=>{initAudio(); beep(); save(true);};
+$("resetBtn").onclick=()=>{if(confirm("Resetar CyberLife? Sem backup, sem rollback, sem carinho.")) resetGame();};
+$("decideBtn").onclick=decide;
+$("studyBtn").onclick=study;
+</script>
+</body>
+</html>
